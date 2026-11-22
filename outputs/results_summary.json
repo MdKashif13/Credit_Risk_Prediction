@@ -1,0 +1,378 @@
+{
+  "rows_total": 307511,
+  "rows_used": 307511,
+  "split": "stratified random (no time column)",
+  "primary_model": "Gradient Boosting",
+  "metrics": {
+    "Scorecard (WoE-LR)": {
+      "valid": {
+        "ROC-AUC": 0.7393015341431444,
+        "Gini": 0.47860306828628874,
+        "KS": 0.35219940543174744,
+        "Brier": 0.06909240782260895,
+        "Mean PD": 0.08105190843343735,
+        "Observed rate": 0.08072908198107379
+      },
+      "test": {
+        "ROC-AUC": 0.7452549251958873,
+        "Gini": 0.49050985039177464,
+        "KS": 0.36825746297836304,
+        "Brier": 0.0686664953827858,
+        "Mean PD": 0.08057103306055069,
+        "Observed rate": 0.08072776937710356
+      }
+    },
+    "Gradient Boosting": {
+      "valid": {
+        "ROC-AUC": 0.7516435609252029,
+        "Gini": 0.5032871218504058,
+        "KS": 0.37384339259618427,
+        "Brier": 0.06827066857345096,
+        "Mean PD": 0.08072926896686287,
+        "Observed rate": 0.08072908198107379
+      },
+      "test": {
+        "ROC-AUC": 0.753963791323302,
+        "Gini": 0.5079275826466041,
+        "KS": 0.3800639069688606,
+        "Brier": 0.06796570531420136,
+        "Mean PD": 0.08009983926854829,
+        "Observed rate": 0.08072776937710356
+      }
+    }
+  },
+  "thresholds_spec": [
+    0.02,
+    0.06
+  ],
+  "thresholds_suggested_80pct_automation": [
+    0.08908238446081715,
+    0.16695957820738133
+  ],
+  "impact_spec_thresholds": {
+    "baseline_default_rate": 0.08072776937710356,
+    "approved_book_default_rate": 0.03144992526158445,
+    "auto_approve_default_rate": 0.014364063724209977,
+    "automation_rate": 0.5806383428450644,
+    "instant_approval_rate": 0.12451425133733314,
+    "decline_rate": 0.4561240915077313,
+    "good_customers_declined": 24140,
+    "defaulters_caught_by_decline": 3913,
+    "default_rate_reduction_bps": 492.7784411551911,
+    "credit_loss_avoided": 953582807.25
+  },
+  "impact_suggested_thresholds": {
+    "baseline_default_rate": 0.08072776937710356,
+    "approved_book_default_rate": 0.060780881617489464,
+    "auto_approve_default_rate": 0.041631343796540266,
+    "automation_rate": 0.7993106027348259,
+    "instant_approval_rate": 0.7096401801538136,
+    "decline_rate": 0.08967042258101231,
+    "good_customers_declined": 3953,
+    "defaulters_caught_by_decline": 1562,
+    "default_rate_reduction_bps": 199.46887759614097,
+    "credit_loss_avoided": 362831246.1
+  },
+  "tier_summary_spec": [
+    {
+      "tier": "Auto-Approve",
+      "applications": 7658,
+      "mean_pd": 0.013366448760807791,
+      "observed_default_rate": 0.014364063724209977,
+      "share": 0.12451425133733314
+    },
+    {
+      "tier": "Manual Review",
+      "applications": 25792,
+      "mean_pd": 0.03655905717433819,
+      "observed_default_rate": 0.036522952853598016,
+      "share": 0.4193616571549355
+    },
+    {
+      "tier": "Auto-Decline",
+      "applications": 28053,
+      "mean_pd": 0.1383484457021612,
+      "observed_default_rate": 0.13948597297971696,
+      "share": 0.4561240915077313
+    }
+  ],
+  "tier_summary_suggested": [
+    {
+      "tier": "Auto-Approve",
+      "applications": 43645,
+      "mean_pd": 0.04213495793881813,
+      "observed_default_rate": 0.041631343796540266,
+      "share": 0.7096401801538136
+    },
+    {
+      "tier": "Manual Review",
+      "applications": 12343,
+      "mean_pd": 0.1307952614707928,
+      "observed_default_rate": 0.12849388317264845,
+      "share": 0.20068939726517407
+    },
+    {
+      "tier": "Auto-Decline",
+      "applications": 5515,
+      "mean_pd": 0.26708871495191516,
+      "observed_default_rate": 0.2832275611967362,
+      "share": 0.08967042258101231
+    }
+  ],
+  "dti_policy": {
+    "limit": 0.42,
+    "share_above_limit": 0.02019413687137213,
+    "default_rate_above": 0.0821256038647343,
+    "default_rate_below": 0.08069895952606163
+  },
+  "excluded_protected": [
+    "CODE_GENDER",
+    "NAME_FAMILY_STATUS",
+    "DAYS_BIRTH"
+  ],
+  "engineered_features": [
+    "Employment_Not_Reported",
+    "Installment_to_Income",
+    "Credit_to_Income",
+    "Credit_to_Goods",
+    "Employment_Years",
+    "Recent_Credit_Inquiries",
+    "Thin_File_Flag",
+    "Social_Circle_Default_Ratio"
+  ],
+  "n_predictors": 125,
+  "scorecard_features": 49,
+  "gbm_trees": 155,
+  "monotonic_constraints": {
+    "EXT_SOURCE_1": -1,
+    "EXT_SOURCE_2": -1,
+    "EXT_SOURCE_3": -1,
+    "Credit_to_Income": 1,
+    "Installment_to_Income": 1,
+    "Employment_Years": -1
+  },
+  "fairness": {
+    "CODE_GENDER": [
+      {
+        "group": "Unknown",
+        "n": 2,
+        "approval_rate": 1.0,
+        "observed_default_rate": 0.0,
+        "air": 1.077346011846264,
+        "flag": "small group"
+      },
+      {
+        "group": "F",
+        "n": 40561,
+        "approval_rate": 0.9282068982520155,
+        "observed_default_rate": 0.06991938068588052,
+        "air": 1.0,
+        "flag": "PASS"
+      },
+      {
+        "group": "M",
+        "n": 20940,
+        "approval_rate": 0.8756924546322827,
+        "observed_default_rate": 0.10167144221585482,
+        "air": 0.9434237736019554,
+        "flag": "PASS"
+      }
+    ],
+    "NAME_FAMILY_STATUS": [
+      {
+        "group": "Widow",
+        "n": 3246,
+        "approval_rate": 0.9617991373998768,
+        "observed_default_rate": 0.056377079482439925,
+        "air": 1.0,
+        "flag": "PASS"
+      },
+      {
+        "group": "Separated",
+        "n": 3930,
+        "approval_rate": 0.9221374045801527,
+        "observed_default_rate": 0.09033078880407125,
+        "air": 0.9587629773437462,
+        "flag": "PASS"
+      },
+      {
+        "group": "Married",
+        "n": 39279,
+        "approval_rate": 0.9169530792535452,
+        "observed_default_rate": 0.07663127880037679,
+        "air": 0.9533727403129428,
+        "flag": "PASS"
+      },
+      {
+        "group": "Civil marriage",
+        "n": 5963,
+        "approval_rate": 0.8851249371121919,
+        "observed_default_rate": 0.09659567331879926,
+        "air": 0.9202804439033231,
+        "flag": "PASS"
+      },
+      {
+        "group": "Single / not married",
+        "n": 9085,
+        "approval_rate": 0.8747385800770501,
+        "observed_default_rate": 0.09257017061089708,
+        "air": 0.909481560195421,
+        "flag": "PASS"
+      }
+    ],
+    "DAYS_BIRTH": [
+      {
+        "group": "60+",
+        "n": 7188,
+        "approval_rate": 0.9838619922092376,
+        "observed_default_rate": 0.0496661101836394,
+        "air": 1.0,
+        "flag": "PASS"
+      },
+      {
+        "group": "50-59",
+        "n": 13620,
+        "approval_rate": 0.9558737151248164,
+        "observed_default_rate": 0.06343612334801763,
+        "air": 0.9715526391851217,
+        "flag": "PASS"
+      },
+      {
+        "group": "40-49",
+        "n": 15299,
+        "approval_rate": 0.9248970520949081,
+        "observed_default_rate": 0.07582194914700308,
+        "air": 0.9400678747819852,
+        "flag": "PASS"
+      },
+      {
+        "group": "30-39",
+        "n": 16491,
+        "approval_rate": 0.8880601540234067,
+        "observed_default_rate": 0.0956885573949427,
+        "air": 0.9026267515724331,
+        "flag": "PASS"
+      },
+      {
+        "group": "<30",
+        "n": 8905,
+        "approval_rate": 0.7975294778214487,
+        "observed_default_rate": 0.11297024143739472,
+        "air": 0.8106111264961218,
+        "flag": "PASS"
+      }
+    ]
+  },
+  "fairness_spec_thresholds": {
+    "CODE_GENDER": [
+      {
+        "group": "F",
+        "n": 40561,
+        "approval_rate": 0.5811986883952566,
+        "observed_default_rate": 0.06991938068588052,
+        "air": 1.0,
+        "flag": "PASS"
+      },
+      {
+        "group": "Unknown",
+        "n": 2,
+        "approval_rate": 0.5,
+        "observed_default_rate": 0.0,
+        "air": 0.860290998557733,
+        "flag": "small group"
+      },
+      {
+        "group": "M",
+        "n": 20940,
+        "approval_rate": 0.471585482330468,
+        "observed_default_rate": 0.10167144221585482,
+        "air": 0.811401490998817,
+        "flag": "PASS"
+      }
+    ],
+    "NAME_FAMILY_STATUS": [
+      {
+        "group": "Widow",
+        "n": 3246,
+        "approval_rate": 0.6395563770794824,
+        "observed_default_rate": 0.056377079482439925,
+        "air": 1.0,
+        "flag": "PASS"
+      },
+      {
+        "group": "Separated",
+        "n": 3930,
+        "approval_rate": 0.5702290076335877,
+        "observed_default_rate": 0.09033078880407125,
+        "air": 0.8916008471958699,
+        "flag": "PASS"
+      },
+      {
+        "group": "Married",
+        "n": 39279,
+        "approval_rate": 0.5602993966241503,
+        "observed_default_rate": 0.07663127880037679,
+        "air": 0.8760750681319807,
+        "flag": "PASS"
+      },
+      {
+        "group": "Civil marriage",
+        "n": 5963,
+        "approval_rate": 0.47375482139862485,
+        "observed_default_rate": 0.09659567331879926,
+        "air": 0.7407553710307978,
+        "flag": "REVIEW"
+      },
+      {
+        "group": "Single / not married",
+        "n": 9085,
+        "approval_rate": 0.4733076499724821,
+        "observed_default_rate": 0.09257017061089708,
+        "air": 0.7400561810263376,
+        "flag": "REVIEW"
+      }
+    ],
+    "DAYS_BIRTH": [
+      {
+        "group": "60+",
+        "n": 7188,
+        "approval_rate": 0.7238452977184195,
+        "observed_default_rate": 0.0496661101836394,
+        "air": 1.0,
+        "flag": "PASS"
+      },
+      {
+        "group": "50-59",
+        "n": 13620,
+        "approval_rate": 0.6363436123348017,
+        "observed_default_rate": 0.06343612334801763,
+        "air": 0.8791154882687978,
+        "flag": "PASS"
+      },
+      {
+        "group": "40-49",
+        "n": 15299,
+        "approval_rate": 0.5746780835348716,
+        "observed_default_rate": 0.07582194914700308,
+        "air": 0.7939239024502512,
+        "flag": "REVIEW"
+      },
+      {
+        "group": "30-39",
+        "n": 16491,
+        "approval_rate": 0.49044933600145535,
+        "observed_default_rate": 0.0956885573949427,
+        "air": 0.6775609892712784,
+        "flag": "REVIEW"
+      },
+      {
+        "group": "<30",
+        "n": 8905,
+        "approval_rate": 0.30320044918585065,
+        "observed_default_rate": 0.11297024143739472,
+        "air": 0.4188746547660762,
+        "flag": "REVIEW"
+      }
+    ]
+  }
+}

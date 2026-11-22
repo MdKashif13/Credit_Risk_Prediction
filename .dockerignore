@@ -1,0 +1,5 @@
+data/raw/*.csv
+data/processed/*
+outputs/*
+__pycache__
+.git

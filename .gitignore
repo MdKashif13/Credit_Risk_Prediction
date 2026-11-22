@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+data/raw/*.csv
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+outputs/underwriting_queue.csv
+outputs/adverse_action_reasons.csv
+.DS_Store
